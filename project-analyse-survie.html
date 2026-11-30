@@ -1,0 +1,707 @@
+<!DOCTYPE HTML>
+<html lang="fr">
+<head>
+    <title>Biostatistique | Analyse de survie et inférence causale</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/noscript.css" />
+    </noscript>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <a href="index.html" class="logo">Portfolio</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <ul class="links">
+            <li><a href="index.html">Mes projets</a></li>
+            <li class="active">
+                <a href="project-analyse-survie.html">
+                    Biostatistique
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <div id="main">
+
+        <section class="post">
+
+            <header class="major">
+
+                <span class="date">
+                    Biostatistique &amp; Inférence causale
+                </span>
+
+                <h1>
+                    Analyse de survie et inférence causale
+                </h1>
+
+                <p>
+                    Étude de l'association entre la cathétérisation
+                    cardiaque droite et la mortalité des patients
+                    hospitalisés en soins intensifs.
+                </p>
+
+            </header>
+
+            <div class="image main">
+                <img src="analyse-survie.jpg"
+                     alt="Analyse de survie et modélisation biostatistique" />
+            </div>
+
+            <p>
+                <em>
+                    Projet académique réalisé en binôme dans le cadre
+                    du Master 2 MODES, Université Paris Cité.
+                </em>
+            </p>
+
+            <!-- Contexte -->
+            <h2>Contexte et problématique</h2>
+
+            <p>
+                La cathétérisation cardiaque droite
+                (Right Heart Catheterization, RHC) est une procédure
+                médicale invasive permettant d'évaluer l'état
+                hémodynamique des patients hospitalisés en soins
+                intensifs et d'orienter leur prise en charge.
+            </p>
+
+            <p>
+                Toutefois, son bénéfice sur la survie des patients
+                demeure une question importante en recherche clinique.
+                L'évaluation de cette procédure à partir de données
+                observationnelles nécessite de prendre en compte
+                les différences initiales entre les patients traités
+                et non traités.
+            </p>
+
+            <p>
+                Ce projet combine des méthodes d'analyse de survie
+                et d'inférence causale afin d'étudier l'association
+                entre la cathétérisation cardiaque droite et la
+                mortalité, tout en réduisant les biais de confusion
+                liés aux caractéristiques individuelles et cliniques.
+            </p>
+
+            <!-- Données -->
+            <h2>Présentation des données</h2>
+
+            <p>
+                L'analyse repose sur des données cliniques
+                observationnelles issues de l'étude SUPPORT.
+                La base comprend des caractéristiques démographiques,
+                des paramètres physiologiques et des indicateurs
+                de gravité clinique.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="alt">
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Valeur</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Nombre de patients</td>
+                            <td>1 500</td>
+                        </tr>
+                        <tr>
+                            <td>Nombre de variables</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>Patients cathétérisés</td>
+                            <td>565</td>
+                        </tr>
+                        <tr>
+                            <td>Patients non cathétérisés</td>
+                            <td>935</td>
+                        </tr>
+                        <tr>
+                            <td>Décès observés</td>
+                            <td>981</td>
+                        </tr>
+                        <tr>
+                            <td>Observations censurées</td>
+                            <td>519</td>
+                        </tr>
+                        <tr>
+                            <td>Âge moyen</td>
+                            <td>61 ans</td>
+                        </tr>
+                        <tr>
+                            <td>Durée médiane de suivi observée</td>
+                            <td>149 jours</td>
+                        </tr>
+                        <tr>
+                            <td>Données manquantes</td>
+                            <td>Aucune</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Analyse de survie -->
+            <h2>1. Analyse de survie</h2>
+
+            <h3>Estimation non paramétrique : Kaplan-Meier</h3>
+
+            <p>
+                Une première analyse non paramétrique a été réalisée
+                afin d'estimer la fonction de survie globale et de
+                comparer les probabilités de survie entre les patients
+                cathétérisés et non cathétérisés.
+            </p>
+
+            <ul>
+                <li>Estimation des fonctions de survie.</li>
+                <li>Prise en compte des observations censurées.</li>
+                <li>Calcul des intervalles de confiance à 95 %.</li>
+                <li>Estimation de la médiane de survie.</li>
+                <li>Visualisation des courbes de Kaplan-Meier.</li>
+                <li>Comparaison des groupes par le test du Log-rank.</li>
+            </ul>
+
+            <div class="box">
+
+                <h3 style="text-align: center;">
+                    Médiane de survie globale
+                </h3>
+
+                <p style="text-align: center; font-size: 2em;">
+                    <strong>168 jours</strong>
+                </p>
+
+                <p style="text-align: center;">
+                    IC à 95 % : [135 ; 223 jours]
+                </p>
+
+            </div>
+
+            <p>
+                Le test du Log-rank met en évidence une différence
+                statistiquement significative entre les courbes
+                de survie (p &lt; 0,001). Le croisement des courbes
+                suggère toutefois une possible variation des risques
+                relatifs au cours du temps.
+            </p>
+
+            <!-- Cox -->
+            <h3>Modélisation semi-paramétrique : régression de Cox</h3>
+
+            <p>
+                Des modèles de Cox univarié et multivarié ont été
+                construits afin d'étudier l'association entre la
+                cathétérisation et le risque instantané de décès,
+                en tenant compte des facteurs de confusion observés,
+                notamment l'âge et le score de gravité APS.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="alt">
+                    <thead>
+                        <tr>
+                            <th>Modèle</th>
+                            <th>Hazard Ratio</th>
+                            <th>IC à 95 %</th>
+                            <th>p-value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Cox univarié</td>
+                            <td>1,37</td>
+                            <td>[1,21 ; 1,56]</td>
+                            <td>&lt; 0,001</td>
+                        </tr>
+                        <tr>
+                            <td>Cox multivarié</td>
+                            <td>1,22</td>
+                            <td>[1,06 ; 1,41]</td>
+                            <td>0,005</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Diagnostic -->
+            <h3>Diagnostic et validation des modèles</h3>
+
+            <p>
+                L'hypothèse de proportionnalité des risques a été
+                évaluée à partir des résidus de Schoenfeld.
+                Le test global met en évidence une violation de
+                cette hypothèse.
+            </p>
+
+            <p>
+                Le Hazard Ratio issu du modèle de Cox classique
+                ne peut donc pas être interprété comme un effet
+                constant sur l'ensemble de la période de suivi.
+                Le modèle a été adapté en introduisant un effet
+                dépendant du temps à l'aide de la fonction
+                <code>tt()</code> sous R.
+            </p>
+
+            <ul>
+                <li>Vérification des hypothèses statistiques.</li>
+                <li>Diagnostic de non-proportionnalité des risques.</li>
+                <li>Modélisation d'un coefficient dépendant du temps.</li>
+                <li>Interprétation critique des Hazard Ratios.</li>
+            </ul>
+
+            <!-- Inférence causale -->
+            <h2>2. Inférence causale</h2>
+
+            <p>
+                Dans une étude observationnelle, l'attribution
+                du traitement n'est pas aléatoire. Les différences
+                initiales entre les groupes peuvent ainsi introduire
+                un biais de confusion dans l'estimation des effets.
+            </p>
+
+            <p>
+                Plusieurs méthodes fondées sur les scores de
+                propension ont été mises en œuvre afin d'améliorer
+                la comparabilité des patients cathétérisés et
+                non cathétérisés.
+            </p>
+
+            <h3>Diagrammes causaux orientés (DAG)</h3>
+
+            <p>
+                Des diagrammes causaux orientés ont été construits
+                afin de représenter les relations entre le traitement,
+                les caractéristiques cliniques des patients et
+                la mortalité.
+            </p>
+
+            <ul>
+                <li>Formalisation des hypothèses causales.</li>
+                <li>Identification des facteurs de confusion.</li>
+                <li>Sélection des covariables d'ajustement.</li>
+                <li>Analyse des relations entre exposition et événement.</li>
+            </ul>
+
+            <!-- Score de propension -->
+            <h3>Estimation des scores de propension</h3>
+
+            <p>
+                Le score de propension correspond à la probabilité
+                de recevoir le traitement conditionnellement aux
+                caractéristiques individuelles observées.
+            </p>
+
+            <div class="box">
+
+                <p style="text-align: center; font-size: 1.5em;">
+                    <strong>e(X) = P(T = 1 | X)</strong>
+                </p>
+
+                <p>
+                    T représente la cathétérisation cardiaque droite
+                    et X l'ensemble des covariables observées
+                    retenues pour l'ajustement.
+                </p>
+
+            </div>
+
+            <p>
+                L'analyse de la distribution des scores de propension
+                permet d'évaluer le support commun entre les groupes
+                et d'examiner l'hypothèse de positivité.
+            </p>
+
+            <div class="box">
+
+                <h3 style="text-align: center;">
+                    Recouvrement des scores de propension
+                </h3>
+
+                <p style="text-align: center; font-size: 2em;">
+                    <strong>90,34 %</strong>
+                </p>
+
+            </div>
+
+            <!-- Matching -->
+            <h3>Appariement sur le score de propension</h3>
+
+            <p>
+                Deux stratégies d'appariement ont été comparées :
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Matching 1:1 :</strong>
+                    constitution de paires de patients présentant
+                    des scores de propension proches.
+                    Cette méthode conserve 952 patients.
+                </li>
+
+                <li>
+                    <strong>Full Matching :</strong>
+                    constitution de sous-groupes appariés de tailles
+                    variables, permettant de conserver l'ensemble
+                    des 1 500 patients.
+                </li>
+            </ul>
+
+            <!-- IPTW -->
+            <h3>Pondération par inverse de la probabilité de traitement</h3>
+
+            <p>
+                La méthode IPTW (Inverse Probability of Treatment
+                Weighting) a également été appliquée afin de
+                construire une pseudo-population dans laquelle
+                les groupes sont équilibrés sur les covariables
+                observées.
+            </p>
+
+            <ul>
+                <li>Calcul des poids IPTW simples.</li>
+                <li>Calcul des poids IPTW stabilisés.</li>
+                <li>Analyse de la distribution des poids.</li>
+                <li>Identification des poids extrêmes.</li>
+                <li>Comparaison de la variabilité des pondérations.</li>
+            </ul>
+
+            <div class="table-wrapper">
+
+                <table class="alt">
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Poids simples</th>
+                            <th>Poids stabilisés</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Minimum</td>
+                            <td>1,007</td>
+                            <td>0,410</td>
+                        </tr>
+                        <tr>
+                            <td>Médiane</td>
+                            <td>1,596</td>
+                            <td>0,844</td>
+                        </tr>
+                        <tr>
+                            <td>Maximum</td>
+                            <td>13,431</td>
+                            <td>6,063</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p>
+                La stabilisation réduit l'amplitude et la variabilité
+                des poids. Les poids stabilisés ont ainsi été
+                privilégiés pour la suite de l'analyse.
+            </p>
+
+            <!-- Balance -->
+            <h3>Évaluation de l'équilibre des covariables</h3>
+
+            <p>
+                L'efficacité des méthodes d'ajustement a été
+                évaluée à partir des différences moyennes
+                standardisées (DMS) avant et après appariement
+                ou pondération.
+            </p>
+
+            <ul>
+                <li>
+                    Calcul des Standardized Mean Differences (SMD).
+                </li>
+                <li>
+                    Visualisation de l'équilibre par des Love Plots.
+                </li>
+                <li>
+                    Comparaison des distributions avant et après ajustement.
+                </li>
+                <li>
+                    Évaluation des déséquilibres résiduels.
+                </li>
+            </ul>
+
+            <div class="box">
+
+                <h3 style="text-align: center;">
+                    Équilibre des covariables après ajustement
+                </h3>
+
+                <p style="text-align: center; font-size: 2em;">
+                    <strong>DMS &lt; 0,1</strong>
+                </p>
+
+                <p>
+                    Les différentes méthodes permettent d'obtenir
+                    un équilibre satisfaisant des covariables
+                    observées selon le seuil retenu.
+                </p>
+
+            </div>
+
+            <!-- Résultats -->
+            <h2>3. Comparaison des résultats</h2>
+
+            <p>
+                Les estimations obtenues par les trois méthodes
+                d'ajustement ont été comparées afin d'évaluer
+                leur concordance et leurs limites méthodologiques.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="alt">
+                    <thead>
+                        <tr>
+                            <th>Méthode</th>
+                            <th>Différence de mortalité observée</th>
+                            <th>Patients conservés</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Matching 1:1</td>
+                            <td>+6,93 points</td>
+                            <td>952</td>
+                        </tr>
+                        <tr>
+                            <td>Full Matching</td>
+                            <td>+7,15 points</td>
+                            <td>1 500</td>
+                        </tr>
+                        <tr>
+                            <td>IPTW stabilisé</td>
+                            <td>+7,25 points</td>
+                            <td>1 500</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p>
+                Les trois méthodes fournissent des estimations
+                relativement concordantes, suggérant une proportion
+                de décès observés plus élevée chez les patients
+                ayant bénéficié d'une cathétérisation cardiaque
+                droite après ajustement.
+            </p>
+
+            <p>
+                Un Forest Plot a été réalisé afin de comparer
+                graphiquement les estimations et leurs intervalles
+                de confiance à 95 %.
+            </p>
+
+            <h3>Prise en compte de l'incertitude statistique</h3>
+
+            <p>
+                Pour le Full Matching, la fonction
+                <code>svyglm()</code> du package R
+                <code>survey</code> a été utilisée afin de tenir
+                compte des poids et de la structure des groupes
+                appariés dans l'estimation de l'incertitude.
+            </p>
+
+            <p>
+                L'estimation demeure de 7,15 points de pourcentage,
+                avec un intervalle de confiance ajusté à 95 %
+                de [0,10 ; 14,21] points.
+            </p>
+
+            <!-- Limites -->
+            <h2>4. Analyse critique et limites méthodologiques</h2>
+
+            <p>
+                Une attention particulière a été portée à la
+                validité des hypothèses statistiques et causales
+                nécessaires à l'interprétation des résultats.
+            </p>
+
+            <ul>
+                <li>Non-proportionnalité des risques dans le modèle de Cox.</li>
+                <li>Risque de confusion résiduelle et non mesurée.</li>
+                <li>Hypothèse de positivité et support commun.</li>
+                <li>Bonne spécification du score de propension.</li>
+                <li>Perte d'information liée à l'appariement 1:1.</li>
+                <li>Sensibilité de l'IPTW aux poids extrêmes.</li>
+                <li>Variabilité des estimations pondérées.</li>
+                <li>Prise en compte de la structure des groupes appariés.</li>
+                <li>
+                    Limites de la comparaison des proportions de décès
+                    en présence de censure et de durées de suivi variables.
+                </li>
+                <li>
+                    Distinction entre association statistique
+                    et effet causal.
+                </li>
+            </ul>
+
+            <p>
+                Des analyses de sensibilité complémentaires ont
+                été proposées, notamment la modification de la
+                spécification du score de propension, la comparaison
+                des stratégies d'appariement et l'évaluation de
+                l'impact d'une éventuelle troncature des poids.
+            </p>
+
+            <!-- Compétences -->
+            <h2>Compétences mobilisées</h2>
+
+            <div class="box">
+
+                <ul>
+                    <li>Biostatistique avancée</li>
+                    <li>Programmation statistique sous R</li>
+                    <li>Analyse de données cliniques observationnelles</li>
+                    <li>Analyse de survie et données censurées</li>
+                    <li>Estimation non paramétrique de Kaplan-Meier</li>
+                    <li>Modélisation semi-paramétrique de Cox</li>
+                    <li>Modèles à effets dépendants du temps</li>
+                    <li>Diagnostic et validation des modèles statistiques</li>
+                    <li>Inférence causale</li>
+                    <li>Diagrammes causaux orientés (DAG)</li>
+                    <li>Scores de propension</li>
+                    <li>Matching 1:1 et Full Matching</li>
+                    <li>Pondération IPTW</li>
+                    <li>Analyse des biais de confusion</li>
+                    <li>Estimation d'effets et de leur incertitude</li>
+                    <li>Visualisation et communication scientifique</li>
+                </ul>
+
+            </div>
+
+            <!-- Outils -->
+            <h2>Outils et méthodes statistiques</h2>
+
+            <p>
+                <strong>
+                    R &bull;
+                    Survival Analysis &bull;
+                    Kaplan-Meier &bull;
+                    Log-rank &bull;
+                    Cox Regression &bull;
+                    Schoenfeld Residuals &bull;
+                    Causal Inference &bull;
+                    DAG &bull;
+                    Propensity Score &bull;
+                    Matching &bull;
+                    Full Matching &bull;
+                    IPTW &bull;
+                    Survey &bull;
+                    Love Plot &bull;
+                    Forest Plot
+                </strong>
+            </p>
+
+            <!-- Conclusion -->
+            <h2>Conclusion</h2>
+
+            <p>
+                Ce projet illustre l'application de méthodes
+                biostatistiques avancées à une problématique
+                de recherche clinique sur données observationnelles.
+                Il combine analyse de survie, modélisation statistique
+                et méthodes d'inférence causale.
+            </p>
+
+            <p>
+                Les résultats suggèrent une association entre la
+                cathétérisation cardiaque droite et une mortalité
+                plus élevée. Toutefois, leur interprétation causale
+                reste conditionnée au respect des hypothèses
+                méthodologiques et à l'absence de confusion non mesurée.
+            </p>
+
+            <p>
+                Ce travail met notamment en évidence l'importance
+                du diagnostic des modèles, de la comparaison des
+                stratégies d'ajustement et de l'évaluation critique
+                des résultats dans les études cliniques observationnelles.
+            </p>
+
+            <!-- PDF -->
+            <h2>Document complet du projet</h2>
+
+            <p>
+                Retrouvez le détail de la démarche statistique,
+                les courbes de Kaplan-Meier, les diagrammes causaux,
+                les diagnostics des modèles, les Love Plots,
+                le Forest Plot et l'interprétation des résultats.
+            </p>
+
+            <ul class="actions special">
+                <li>
+                    <a href="projet_analyse_survie.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button primary icon solid fa-file-pdf">
+                        Consulter le projet PDF
+                    </a>
+                </li>
+            </ul>
+
+            <hr />
+
+            <!-- Retour -->
+            <ul class="actions special">
+                <li>
+                    <a href="index.html" class="button">
+                        Retour au portfolio
+                    </a>
+                </li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- Copyright -->
+    <div id="copyright">
+        <ul>
+            <li>&copy; Ines Benslimane</li>
+            <li>Data Science &amp; Biostatistique</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
