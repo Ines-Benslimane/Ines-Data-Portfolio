@@ -1,0 +1,369 @@
+<!DOCTYPE HTML>
+<html lang="fr">
+<head>
+    <title>Pharmaco-épidémiologie | Paracétamol et risque cardiovasculaire</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <noscript>
+        <link rel="stylesheet" href="assets/css/noscript.css" />
+    </noscript>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <!-- Header -->
+    <header id="header">
+        <a href="index.html" class="logo">Portfolio</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <ul class="links">
+            <li><a href="index.html">Mes projets</a></li>
+            <li class="active">
+                <a href="project-pharmaco-epidemiologie.html">
+                    Pharmaco-épidémiologie
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <div id="main">
+
+        <section class="post">
+
+            <header class="major">
+                <span class="date">Novembre 2026</span>
+
+                <h1>
+                    Paracétamol effervescent et risque cardiovasculaire
+                </h1>
+
+                <p>
+                    Conception d'un protocole d'étude pharmaco-épidémiologique
+                    sur données médico-administratives de santé.
+                </p>
+            </header>
+
+            <div class="image main">
+                <img src="paracetamol.jpg"
+                     alt="Paracétamol et sécurité médicamenteuse" />
+            </div>
+
+            <p>
+                <em>
+                    Projet académique collectif réalisé dans le cadre du
+                    Master 2 MODES, Université Paris Cité.
+                </em>
+            </p>
+
+            <!-- Contexte -->
+            <h2>Contexte et problématique</h2>
+
+            <p>
+                La teneur en sodium des formulations effervescentes du
+                paracétamol soulève des interrogations concernant leur
+                sécurité cardiovasculaire, notamment chez les patients
+                présentant une insuffisance cardiaque.
+            </p>
+
+            <p>
+                Ce projet vise à concevoir un protocole d'étude
+                observationnelle permettant d'évaluer si l'exposition
+                au paracétamol effervescent est associée à une incidence
+                plus élevée d'hospitalisations pour insuffisance cardiaque
+                aiguë, comparativement au paracétamol non effervescent.
+            </p>
+
+            <!-- Données -->
+            <h2>Sources de données</h2>
+
+            <p>
+                Le protocole repose sur l'exploitation envisagée des
+                données médico-administratives françaises sur la période
+                2014-2015.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>SNDS :</strong>
+                    Système National des Données de Santé.
+                </li>
+                <li>
+                    <strong>EGB :</strong>
+                    Échantillon Généraliste des Bénéficiaires.
+                </li>
+                <li>
+                    <strong>PMSI :</strong>
+                    Programme de Médicalisation des Systèmes d'Information.
+                </li>
+                <li>
+                    <strong>CIM-10 :</strong>
+                    identification des diagnostics d'insuffisance cardiaque.
+                </li>
+                <li>
+                    <strong>Algorithmes CNAM :</strong>
+                    identification des événements d'intérêt.
+                </li>
+            </ul>
+
+            <!-- Design -->
+            <h2>Design de l'étude</h2>
+
+            <p>
+                Le plan d'étude retenu est une approche
+                <strong>Self-Controlled Case Series (SCCS)</strong>
+                avec comparateur actif.
+            </p>
+
+            <p>
+                Cette méthode repose sur une comparaison intra-individuelle
+                des périodes exposées et non exposées, chaque patient
+                constituant son propre témoin. Elle permet ainsi de
+                contrôler les facteurs de confusion individuels
+                invariants dans le temps.
+            </p>
+
+            <p>
+                L'utilisation du paracétamol non effervescent comme
+                comparateur actif vise également à limiter le biais
+                de confusion par indication.
+            </p>
+
+            <!-- Exposition -->
+            <h2>Construction des périodes à risque</h2>
+
+            <ul>
+                <li>
+                    Identification des dates de délivrance
+                    des médicaments.
+                </li>
+                <li>
+                    Estimation des durées d'exposition à partir
+                    des quantités délivrées et d'une posologie
+                    théorique de 3 g par jour.
+                </li>
+                <li>
+                    Construction des fenêtres temporelles
+                    d'exposition et de non-exposition.
+                </li>
+                <li>
+                    Gestion des chevauchements entre les deux
+                    formulations du paracétamol.
+                </li>
+                <li>
+                    Exclusion des périodes d'hospitalisation
+                    du temps à risque de nouvelle admission.
+                </li>
+                <li>
+                    Identification des événements d'intérêt
+                    à partir des données hospitalières.
+                </li>
+            </ul>
+
+            <!-- Statistiques -->
+            <h2>Méthodologie statistique</h2>
+
+            <p>
+                La stratégie d'analyse statistique proposée repose
+                sur un modèle de régression de Poisson conditionnelle,
+                permettant d'estimer les ratios de taux d'incidence
+                (Incidence Rate Ratios, IRR).
+            </p>
+
+            <ul>
+                <li>
+                    Modélisation des expositions médicamenteuses
+                    dépendantes du temps.
+                </li>
+                <li>
+                    Estimation des effets associés à chaque
+                    formulation du paracétamol.
+                </li>
+                <li>
+                    Introduction d'un terme d'interaction pour
+                    les chevauchements d'exposition.
+                </li>
+                <li>
+                    Comparaison des taux d'incidence entre
+                    les deux formulations.
+                </li>
+            </ul>
+
+            <div class="box">
+
+                <h3 style="text-align: center;">
+                    Ratio comparatif des taux d'incidence
+                </h3>
+
+                <p style="text-align: center; font-size: 1.5em;">
+                    <strong>
+                        IRR = exp(&beta;<sub>1</sub> − &beta;<sub>2</sub>)
+                    </strong>
+                </p>
+
+                <p>
+                    Comparaison de l'incidence des hospitalisations
+                    entre les périodes d'exposition exclusive
+                    au paracétamol effervescent et au paracétamol
+                    non effervescent.
+                </p>
+
+            </div>
+
+            <!-- Sensibilité -->
+            <h2>Analyses de sensibilité</h2>
+
+            <p>
+                Plusieurs analyses de sensibilité sont proposées
+                afin d'évaluer la robustesse des futures estimations
+                face aux hypothèses méthodologiques retenues.
+            </p>
+
+            <ul>
+                <li>
+                    Variation des hypothèses de posologie et
+                    de durée d'exposition médicamenteuse.
+                </li>
+                <li>
+                    Modification des critères d'identification
+                    des hospitalisations pour insuffisance cardiaque.
+                </li>
+                <li>
+                    Comparaison des algorithmes de définition
+                    des événements.
+                </li>
+                <li>
+                    Proposition d'une approche statistique alternative
+                    par modèle imbriqué (Nested Model).
+                </li>
+            </ul>
+
+            <!-- Biais -->
+            <h2>Analyse des biais et limites méthodologiques</h2>
+
+            <p>
+                Une analyse critique des biais potentiels et des
+                limites liées aux données de vie réelle a été intégrée
+                à la conception du protocole.
+            </p>
+
+            <ul>
+                <li>Biais de confusion par indication.</li>
+                <li>Biais de confusion par contre-indication.</li>
+                <li>Biais protopathique.</li>
+                <li>Biais de sélection et de survie.</li>
+                <li>Biais de classement des expositions et événements.</li>
+                <li>Limites de la codification CIM-10.</li>
+                <li>Dépendance entre les événements récurrents.</li>
+                <li>
+                    Absence d'information sur la consommation
+                    réelle des médicaments.
+                </li>
+                <li>
+                    Limites liées aux données médico-administratives
+                    et aux hypothèses du modèle statistique.
+                </li>
+            </ul>
+
+            <!-- Compétences -->
+            <h2>Compétences mobilisées</h2>
+
+            <div class="box">
+                <ul>
+                    <li>Pharmaco-épidémiologie</li>
+                    <li>Biostatistique</li>
+                    <li>Sécurité médicamenteuse</li>
+                    <li>Conception de protocoles observationnels</li>
+                    <li>Real-World Data (RWD)</li>
+                    <li>Données médico-administratives : SNDS, EGB, PMSI</li>
+                    <li>Codification CIM-10</li>
+                    <li>Self-Controlled Case Series (SCCS)</li>
+                    <li>Régression de Poisson conditionnelle</li>
+                    <li>Modélisation des expositions temporelles</li>
+                    <li>Analyse des biais et analyses de sensibilité</li>
+                    <li>Communication scientifique</li>
+                </ul>
+            </div>
+
+            <!-- Conclusion -->
+            <h2>Conclusion</h2>
+
+            <p>
+                Ce projet illustre les enjeux méthodologiques de
+                l'évaluation de la sécurité des médicaments à partir
+                de données de vie réelle. Il associe raisonnement
+                épidémiologique, modélisation statistique, conception
+                d'un protocole de recherche et analyse critique
+                des données médico-administratives.
+            </p>
+
+            <p>
+                <em>
+                    Ce travail porte sur la conception d'un protocole
+                    de recherche et d'une stratégie d'analyse statistique.
+                    Aucun résultat empirique n'est présenté.
+                </em>
+            </p>
+
+            <!-- PDF -->
+            <h2>Présentation complète du projet</h2>
+
+            <p>
+                Retrouvez l'intégralité de la présentation scientifique,
+                les schémas méthodologiques, la construction des périodes
+                à risque, le modèle statistique proposé ainsi que
+                l'analyse détaillée des biais et des limites de l'étude.
+            </p>
+
+            <ul class="actions special">
+                <li>
+                    <a href="pharmaco-epidemiologie.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button primary icon solid fa-file-pdf">
+                        Consulter la présentation PDF
+                    </a>
+                </li>
+            </ul>
+
+            <hr />
+
+            <!-- Retour -->
+            <ul class="actions special">
+                <li>
+                    <a href="index.html" class="button">
+                        Retour au portfolio
+                    </a>
+                </li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <!-- Copyright -->
+    <div id="copyright">
+        <ul>
+            <li>&copy; Ines Benslimane</li>
+            <li>Data Science & Biostatistique</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
